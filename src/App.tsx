@@ -9,7 +9,9 @@ import Process from './sections/Process';
 import Tiers from './sections/Tiers';
 import AIPackages from './sections/AIPackages';
 import IndividualServices from './sections/IndividualServices';
+import Contact from './sections/Contact';
 import Footer from './sections/Footer';
+import WhatsAppFAB from './components/WhatsAppFAB';
 import { siteConfig } from './config';
 
 function App() {
@@ -26,6 +28,17 @@ function App() {
       document.head.appendChild(metaDescription);
     }
     metaDescription.content = siteConfig.siteDescription || '';
+
+    const metaOG = [
+      { property: 'og:title', content: siteConfig.siteTitle },
+      { property: 'og:description', content: siteConfig.siteDescription },
+      { property: 'og:type', content: 'website' },
+    ];
+    metaOG.forEach(({ property, content }) => {
+      let el = document.querySelector<HTMLMetaElement>(`meta[property="${property}"]`);
+      if (!el) { el = document.createElement('meta'); el.setAttribute('property', property); document.head.appendChild(el); }
+      el.content = content;
+    });
   }, []);
 
   return (
@@ -40,8 +53,10 @@ function App() {
         <Tiers />
         <AIPackages />
         <IndividualServices />
+        <Contact />
         <Footer />
       </main>
+      <WhatsAppFAB />
     </>
   );
 }

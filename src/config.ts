@@ -168,7 +168,7 @@ export const navigationConfig: NavigationConfig = {
     { label: "Packages", target: "#tiers" },
     { label: "AI Solutions", target: "#ai-packages" },
     { label: "Pricing", target: "#individual-services" },
-    { label: "Contact", target: "#footer" },
+    { label: "Contact", target: "#contact" },
   ],
 }
 

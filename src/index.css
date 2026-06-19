@@ -5,7 +5,7 @@
 @layer base {
   :root {
     --midnight: #011627;
-    --abyss: #02223A;
+    --abyss: #02111e;
     --teal: #073545;
     --mint: #D8E2DC;
     --cyan: #9CF6F6;
@@ -36,6 +36,14 @@
     --radius: 0.125rem;
   }
 
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-[#011627] text-[#D8E2DC];
     font-family: 'Space Mono', monospace;
@@ -47,10 +55,20 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: 'DM Sans', sans-serif;
     text-wrap: balance;
+    margin: 0;
   }
 
   p {
     text-wrap: pretty;
+    margin: 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
   }
 
   html.lenis, html.lenis body {
@@ -68,23 +86,144 @@
   .lenis.lenis-stopped {
     overflow: hidden;
   }
+
+  ::selection {
+    background: rgba(248, 101, 179, 0.25);
+    color: #D8E2DC;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #011627;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(248, 101, 179, 0.3);
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(248, 101, 179, 0.6);
+  }
 }
 
 @layer components {
   .omega-glass {
-    background: rgba(1, 22, 39, 0.55);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(248, 101, 179, 0.15);
+    background: rgba(1, 22, 39, 0.5);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(248, 101, 179, 0.12);
     position: relative;
     overflow: hidden;
   }
 
+  .omega-glass::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(248, 101, 179, 0.4), transparent);
+    pointer-events: none;
+  }
+
   .omega-glow-magenta {
-    box-shadow: 0 0 30px rgba(248, 101, 179, 0.3);
+    box-shadow: 0 0 40px rgba(248, 101, 179, 0.25);
   }
 
   .omega-glow-cyan {
-    box-shadow: 0 0 30px rgba(156, 246, 246, 0.3);
+    box-shadow: 0 0 40px rgba(156, 246, 246, 0.25);
+  }
+
+  .omega-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    font-family: '"Space Mono", monospace';
+    font-size: 12px;
+    color: #011627;
+    background-color: #F865B3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 40px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .omega-btn-primary:hover {
+    background-color: #9CF6F6;
+    box-shadow: 0 0 32px rgba(156, 246, 246, 0.35);
+  }
+
+  .omega-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    font-family: '"Space Mono", monospace';
+    font-size: 12px;
+    color: rgba(216, 226, 220, 0.75);
+    background-color: transparent;
+    border: 1px solid rgba(216, 226, 220, 0.2);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 40px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .omega-btn-secondary:hover {
+    border-color: rgba(216, 226, 220, 0.5);
+    color: #D8E2DC;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .omega-glass {
+      padding: 28px !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-gradient-magenta {
+    background: linear-gradient(135deg, #F865B3, #9CF6F6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-glow-magenta {
+    border-color: rgba(248, 101, 179, 0.4);
+    box-shadow: 0 0 20px rgba(248, 101, 179, 0.1);
+  }
+
+  .border-glow-cyan {
+    border-color: rgba(156, 246, 246, 0.4);
+    box-shadow: 0 0 20px rgba(156, 246, 246, 0.1);
   }
 }

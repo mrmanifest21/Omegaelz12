@@ -1,0 +1,2 @@
+- [WebGL in Replit preview](webgl-replit.md) — Replit screenshot sandbox has no WebGL; Three.js components need canvas-based detection + CSS fallback or they crash the app.
+- [GSAP context scope](gsap-context.md) — Never use gsap.context() with React refs; use plain gsap.fromTo/to with manual ScrollTrigger cleanup instead.
