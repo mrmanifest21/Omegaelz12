@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --midnight: #011627;
+    --abyss: #02223A;
+    --teal: #073545;
+    --mint: #D8E2DC;
+    --cyan: #9CF6F6;
+    --magenta: #F865B3;
+    --glow: #C9FBF8;
+    --text-primary: #D8E2DC;
+    --text-secondary: rgba(216, 226, 220, 0.5);
+    --text-inverse: #011627;
+    --background: 210 96% 5%;
+    --foreground: 140 12% 87%;
+    --card: 207 87% 12%;
+    --card-foreground: 140 12% 87%;
+    --popover: 207 87% 12%;
+    --popover-foreground: 140 12% 87%;
+    --primary: 330 92% 68%;
+    --primary-foreground: 210 96% 5%;
+    --secondary: 207 87% 12%;
+    --secondary-foreground: 140 12% 87%;
+    --muted: 207 87% 12%;
+    --muted-foreground: 140 12% 50%;
+    --accent: 180 85% 76%;
+    --accent-foreground: 210 96% 5%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 330 92% 68% / 0.15;
+    --input: 140 12% 87% / 0.1;
+    --ring: 330 92% 68%;
+    --radius: 0.125rem;
+  }
+
+  body {
+    @apply bg-[#011627] text-[#D8E2DC];
+    font-family: 'Space Mono', monospace;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'DM Sans', sans-serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .omega-glass {
+    background: rgba(1, 22, 39, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(248, 101, 179, 0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .omega-glow-magenta {
+    box-shadow: 0 0 30px rgba(248, 101, 179, 0.3);
+  }
+
+  .omega-glow-cyan {
+    box-shadow: 0 0 30px rgba(156, 246, 246, 0.3);
+  }
+}
