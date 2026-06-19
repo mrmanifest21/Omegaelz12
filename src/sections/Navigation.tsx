@@ -13,7 +13,7 @@ export default function Navigation() {
 
       const navHeight = navRef.current?.offsetHeight ?? 0;
       const probeY = navHeight > 0 ? navHeight * 0.6 : 60;
-      const lightSectionIds = ['anatomy', 'tiers', 'footer'];
+      const lightSectionIds = ['manifesto', 'tiers', 'process', 'individual-services', 'footer'];
       const isInLightSection = lightSectionIds.some((id) => {
         const el = document.getElementById(id);
         if (!el) return false;

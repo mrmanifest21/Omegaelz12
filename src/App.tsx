@@ -2,9 +2,13 @@ import { useEffect } from 'react';
 import { useLenis } from './hooks/useLenis';
 import Navigation from './sections/Navigation';
 import Hero from './sections/Hero';
+import Stats from './sections/Stats';
 import Manifesto from './sections/Manifesto';
 import Anatomy from './sections/Anatomy';
+import Process from './sections/Process';
 import Tiers from './sections/Tiers';
+import AIPackages from './sections/AIPackages';
+import IndividualServices from './sections/IndividualServices';
 import Footer from './sections/Footer';
 import { siteConfig } from './config';
 
@@ -29,9 +33,13 @@ function App() {
       <Navigation />
       <main>
         <Hero />
+        <Stats />
         <Manifesto />
         <Anatomy />
+        <Process />
         <Tiers />
+        <AIPackages />
+        <IndividualServices />
         <Footer />
       </main>
     </>
