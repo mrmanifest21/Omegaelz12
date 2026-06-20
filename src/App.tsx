@@ -10,6 +10,7 @@ import Tiers from './sections/Tiers';
 import AIPackages from './sections/AIPackages';
 import IndividualServices from './sections/IndividualServices';
 import Testimonials from './sections/Testimonials';
+import Portfolio from './sections/Portfolio';
 import FAQ from './sections/FAQ';
 import BookConsultation from './sections/BookConsultation';
 import Contact from './sections/Contact';
@@ -58,6 +59,7 @@ function App() {
         <AIPackages />
         <IndividualServices />
         <Testimonials />
+        <Portfolio />
         <FAQ />
         <BookConsultation />
         <Contact />

@@ -1,6 +1,11 @@
+import { useState } from 'react';
 import { footerConfig } from '../config';
+import LegalModal from '../components/LegalModal';
+import type { LegalDoc } from '../components/LegalModal';
 
 export default function Footer() {
+  const [legalDoc, setLegalDoc] = useState<LegalDoc | null>(null);
+
   const hasFooterContent =
     footerConfig.ageGateText || footerConfig.brandName ||
     footerConfig.brandTaglineLines.length > 0 || footerConfig.columns.length > 0 || footerConfig.copyright;
@@ -133,9 +138,9 @@ export default function Footer() {
           )}
           <div style={{ marginTop: '24px', display: 'flex', gap: '12px' }}>
             {[
-              { label: 'LI', href: 'https://linkedin.com' },
-              { label: 'IG', href: 'https://instagram.com' },
-              { label: 'X', href: 'https://twitter.com' },
+              { label: 'LI', href: 'https://www.linkedin.com/in/omegaelz-group-21b18a323/' },
+              { label: 'IG', href: 'https://www.instagram.com/omegaelz/' },
+              { label: 'X', href: 'https://x.com/omegaelz' },
             ].map((s) => (
               <a
                 key={s.label}
@@ -195,14 +200,31 @@ export default function Footer() {
             {footerConfig.copyright}
           </p>
         )}
-        <div style={{ display: 'flex', gap: '24px' }}>
-          {['Privacy Policy', 'Terms of Service', 'NDA Available'].map((item) => (
-            <span key={item} style={{ fontFamily: '"Space Mono", monospace', fontSize: '10px', color: 'rgba(1,22,39,0.3)', cursor: 'default' }}>
-              {item}
-            </span>
+        <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
+          {([
+            { label: 'Privacy Policy', doc: 'privacy' as LegalDoc },
+            { label: 'Terms of Service', doc: 'terms' as LegalDoc },
+            { label: 'NDA Agreement', doc: 'nda' as LegalDoc },
+          ]).map((item) => (
+            <button
+              key={item.label}
+              onClick={() => setLegalDoc(item.doc)}
+              style={{
+                fontFamily: '"Space Mono", monospace', fontSize: '10px',
+                color: 'rgba(1,22,39,0.4)', cursor: 'pointer',
+                background: 'none', border: 'none', padding: 0,
+                transition: 'color 0.2s ease',
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.color = '#F865B3'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(1,22,39,0.4)'; }}
+            >
+              {item.label}
+            </button>
           ))}
         </div>
       </div>
+
+      {legalDoc && <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />}
     </footer>
   );
 }
