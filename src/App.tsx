@@ -15,6 +15,7 @@ import BookConsultation from './sections/BookConsultation';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 import WhatsAppFAB from './components/WhatsAppFAB';
+import ConsultationBanner from './components/ConsultationBanner';
 import { siteConfig } from './config';
 
 function App() {
@@ -63,6 +64,7 @@ function App() {
         <Footer />
       </main>
       <WhatsAppFAB />
+      <ConsultationBanner />
     </>
   );
 }
