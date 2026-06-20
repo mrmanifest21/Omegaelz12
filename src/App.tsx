@@ -9,6 +9,7 @@ import Process from './sections/Process';
 import Tiers from './sections/Tiers';
 import AIPackages from './sections/AIPackages';
 import IndividualServices from './sections/IndividualServices';
+import Testimonials from './sections/Testimonials';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 import WhatsAppFAB from './components/WhatsAppFAB';
@@ -53,6 +54,7 @@ function App() {
         <Tiers />
         <AIPackages />
         <IndividualServices />
+        <Testimonials />
         <Contact />
         <Footer />
       </main>
