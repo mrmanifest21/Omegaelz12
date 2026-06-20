@@ -187,7 +187,7 @@ export const heroConfig: HeroConfig = {
 
 export const statsConfig: StatsConfig = {
   items: [
-    { value: "7", label: "Core Service Verticals", suffix: "+" },
+    { value: "7", label: "Core Service Pillars", suffix: "" },
     { value: "50", label: "Projects Delivered", suffix: "+" },
     { value: "24", label: "Hour Response SLA", suffix: "hr" },
     { value: "100", label: "Client Satisfaction", suffix: "%" },
@@ -202,44 +202,50 @@ export const manifestoConfig: ManifestoConfig = {
 
 export const anatomyConfig: AnatomyConfig = {
   sectionLabel: "OUR CAPABILITIES",
-  title: "Six Pillars of Digital Excellence",
+  title: "Seven Pillars of Digital Excellence",
   subtitle: "End-to-end solutions across every dimension of your digital presence.",
   pillars: [
     {
-      label: "01 / 06",
+      label: "01 / 07",
       title: "Web Development",
       body: "We build modern, high-performance websites that look exceptional and function flawlessly. From sleek 4-page starter sites to complex 10+ page enterprise platforms with advanced SEO, e-commerce, and custom integrations.",
       highlights: ["4–10+ Page Responsive Sites", "E-commerce Development", "Advanced SEO Integration", "Custom CMS & Integrations"],
     },
     {
-      label: "02 / 06",
+      label: "02 / 07",
       title: "AI & Automation",
       body: "We deploy intelligent chatbots, workflow automation, AI sales systems, robotic process automation, and custom AI agents that work 24/7 — from basic chatbots to full enterprise AI transformation.",
       highlights: ["AI Chatbot Development", "Workflow Automation (n8n/Zapier)", "RPA Deployment", "Custom AI Agent Systems"],
     },
     {
-      label: "03 / 06",
+      label: "03 / 07",
       title: "Graphic Design",
       body: "From logos and brand identity packages to marketing materials, social media content, and video production — we create visually engaging content that helps brands stand out and connect with their audience.",
       highlights: ["Logo & Brand Identity", "Social Media Graphics", "Video Production & Editing", "Marketing Collateral"],
     },
     {
-      label: "04 / 06",
+      label: "04 / 07",
       title: "CRM & Systems",
       body: "We implement and optimise CRM platforms including HubSpot, Salesforce, Zoho, Pipedrive, and Microsoft Dynamics 365. From setup and data migration to integration, training, and ongoing optimisation.",
       highlights: ["HubSpot / Salesforce / Zoho", "CRM Data Migration", "Pipeline Automation", "CRM Training & Support"],
     },
     {
-      label: "05 / 06",
+      label: "05 / 07",
       title: "Data Analytics",
       body: "We build business intelligence dashboards, implement predictive analytics models, set up Google Analytics 4, create customer data platforms, and automate KPI reporting for smarter business decisions.",
       highlights: ["Power BI / Tableau Dashboards", "Predictive Analytics (ML)", "GA4 & CDP Setup", "KPI Automation & Alerts"],
     },
     {
-      label: "06 / 06",
+      label: "06 / 07",
       title: "Business Services",
       body: "We provide business consultation, strategic planning, company registration, contract drafting, vendor management, and comprehensive training workshops — guiding businesses at every stage of growth.",
       highlights: ["Company Registration", "Business Plan Development", "Contract Drafting & Review", "Training & Workshops"],
+    },
+    {
+      label: "07 / 07",
+      title: "Social Media & Marketing",
+      body: "We manage your social media presence end-to-end — strategy, content creation, scheduling, paid advertising (Meta, Google & TikTok Ads), community engagement, and monthly performance reporting. Growth-driven marketing that converts.",
+      highlights: ["Social Media Management (Multi-Platform)", "Paid Advertising — Meta, Google & TikTok Ads", "Content Creation & Scheduling", "Monthly Analytics & Performance Reports"],
     },
   ],
 }
@@ -284,7 +290,7 @@ export const tiersConfig: TiersConfig = {
   tiers: [
     {
       name: "Basic",
-      price: "5,000",
+      price: "4,750",
       frequency: "ZAR one-time",
       journeys: "FOR STARTING BUSINESSES",
       image: "images/tier-01.jpg",
@@ -305,7 +311,7 @@ export const tiersConfig: TiersConfig = {
     {
       name: "Standard",
       badge: "POPULAR",
-      price: "4,750",
+      price: "5,000",
       frequency: "ZAR one-time",
       journeys: "FOR GROWING BUSINESSES",
       image: "images/tier-02.jpg",
@@ -480,6 +486,24 @@ export const individualServicesConfig: IndividualServicesConfig = {
       ],
     },
     {
+      title: "Social Media & Marketing",
+      icon: "SMM",
+      items: [
+        { service: "Social Media Management (1 Platform)", price: "R2,500 – R5,000/mo", notes: "Content + scheduling" },
+        { service: "Social Media Management (2–3 Platforms)", price: "R5,000 – R10,000/mo", notes: "Multi-platform strategy" },
+        { service: "Content Creation & Scheduling", price: "R1,800 – R4,500/mo", notes: "8–20 posts/month" },
+        { service: "Meta (Facebook & Instagram) Ads", price: "R3,500 – R12,000/mo", notes: "Excl. ad spend" },
+        { service: "Google Ads (Search & Display)", price: "R4,000 – R14,000/mo", notes: "Excl. ad spend" },
+        { service: "TikTok Ads Management", price: "R3,000 – R9,000/mo", notes: "Excl. ad spend" },
+        { service: "Email Marketing Campaigns", price: "R2,000 – R6,000/mo", notes: "Design + deployment" },
+        { service: "Influencer Marketing Campaigns", price: "R5,000 – R25,000", notes: "Per campaign" },
+        { service: "Community Management", price: "R1,500 – R4,000/mo", notes: "Engagement + DMs" },
+        { service: "Social Media Audit & Strategy", price: "R3,500 – R8,000", notes: "One-time report" },
+        { service: "Monthly Marketing Report", price: "R1,500 – R3,500/mo", notes: "Analytics + insights" },
+        { service: "SEO Content Marketing", price: "R4,000 – R12,000/mo", notes: "Blog + on-page SEO" },
+      ],
+    },
+    {
       title: "Creative Services",
       icon: "BRAND",
       items: [
@@ -521,6 +545,7 @@ export const footerConfig: FooterConfig = {
       links: [
         { label: "Web Development", href: "#anatomy" },
         { label: "AI & Automation", href: "#anatomy" },
+        { label: "Social Media & Marketing", href: "#anatomy" },
         { label: "Graphic Design", href: "#anatomy" },
         { label: "CRM Systems", href: "#anatomy" },
         { label: "Data Analytics", href: "#anatomy" },
@@ -530,8 +555,8 @@ export const footerConfig: FooterConfig = {
     {
       heading: "Packages",
       links: [
-        { label: "Basic Website — R5,000", href: "#tiers" },
-        { label: "Standard Website — R4,750", href: "#tiers" },
+        { label: "Basic Website — R4,750", href: "#tiers" },
+        { label: "Standard Website — R5,000", href: "#tiers" },
         { label: "Premium Website — R7,800", href: "#tiers" },
         { label: "AI Starter — R8,500/mo", href: "#ai-packages" },
         { label: "AI Growth — R18,500/mo", href: "#ai-packages" },
